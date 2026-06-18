@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en" style="width: 1280px; height: 1385px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Staff Portal | Rasa Nusantara</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Libre+Caslon+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pattern-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 35c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm60-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM78 51c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM44 88c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM25 5c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm14 88c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM70 5c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23800000' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#ffdad4",
+                      "surface-bright": "#fbf9f4",
+                      "surface-dim": "#dbdad5",
+                      "on-surface": "#1b1c19",
+                      "on-tertiary-container": "#99a9ba",
+                      "tertiary-container": "#2f3e4c",
+                      "on-tertiary-fixed": "#0d1d2a",
+                      "on-error": "#ffffff",
+                      "outline": "#8e706c",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#ff8371",
+                      "tertiary-fixed-dim": "#b8c8da",
+                      "inverse-on-surface": "#f2f1ec",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed-variant": "#394857",
+                      "primary-container": "#800000",
+                      "background": "#fbf9f4",
+                      "secondary": "#5f5e5e",
+                      "on-primary-fixed-variant": "#8f0f07",
+                      "surface-container-high": "#eae8e3",
+                      "surface-container-highest": "#e4e2dd",
+                      "on-surface-variant": "#5a413d",
+                      "surface-tint": "#b22b1d",
+                      "on-secondary-fixed-variant": "#474747",
+                      "secondary-fixed": "#e4e2e1",
+                      "on-background": "#1b1c19",
+                      "inverse-surface": "#30312e",
+                      "surface-container": "#f0eee9",
+                      "surface-container-low": "#f5f3ee",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#ffb4a8",
+                      "primary": "#570000",
+                      "secondary-container": "#e4e2e1",
+                      "tertiary": "#192836",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#d4e4f6",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c8c6c6",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "on-secondary-container": "#656464",
+                      "surface-variant": "#e4e2dd",
+                      "surface": "#fbf9f4",
+                      "primary-fixed-dim": "#ffb4a8",
+                      "outline-variant": "#e2bfb9",
+                      "on-primary-fixed": "#410000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-lg": "40px",
+                      "container-max": "1440px",
+                      "stack-md": "24px",
+                      "stack-xs": "4px",
+                      "stack-sm": "12px",
+                      "margin-page": "48px",
+                      "gutter": "24px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["Hanken Grotesk"],
+                      "display-lg": ["Libre Caslon Text"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "title-lg": ["Hanken Grotesk"],
+                      "headline-lg": ["Libre Caslon Text"],
+                      "headline-md": ["Libre Caslon Text"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "title-lg": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Dashboard Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container dark:bg-surface-container-high flex flex-col py-stack-md border-r border-outline-variant z-50">
+<div class="px-6 mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-primary">Staff Portal</h1>
+<p class="text-on-surface-variant font-label-md text-label-md mt-1">Kitchen Management</p>
+</div>
+<nav class="flex-grow space-y-2">
+<!-- Dashboard Tab (Active) -->
+<a class="flex items-center gap-3 text-on-primary-fixed-variant font-bold border-l-4 border-primary pl-3 py-3 hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md uppercase">Dashboard</span>
+</a>
+<!-- Recipe Management Tab -->
+<a class="flex items-center gap-3 text-on-surface-variant pl-4 py-3 hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md uppercase">Recipe Management</span>
+</a>
+<!-- Ingredient List Tab -->
+
+</nav>
+<div class="mt-auto px-4">
+<div class="flex items-center gap-3 p-3 bg-surface rounded-xl shadow-sm border border-outline-variant/10 mb-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img class="object-cover w-full h-full" data-alt="A professional headshot of a middle-aged Indonesian male head chef in a crisp white uniform, smiling warmly in a sophisticated, dimly lit kitchen environment. The lighting is soft and artistic, highlighting the textures of his chef whites and the professional background. High-fidelity photography style with deep shadows and warm tonal highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiesNUHwR3MzY6VTHj4QBDcLJREPu2bfHLF21-yHjDTrkl_fcNasucPWErbAQQgPHskPykYIRNxZ53QoQqRdnUUJO99LWXRR7XzpZHWI8meY7quCqItUlcajU5ekFcQU2dbhrCFUyJBZwGJYDJb25_sHDC9qKewo4MtZgubFOnIg9AXAfTWWklZQbAnMKUxn6bHITA4lq5NNW317x8sdrWYkZQ9KfZlUuB-YWNcJ0Xk2p8j26J2TF7OfHWKzvZLXziWXc4aUW5KQc">
+</div>
+<div>
+<p class="font-title-lg text-body-md font-bold">Chef Budi</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Executive Chef</p>
+</div>
+</div>
+<button class="flex items-center gap-3 text-on-surface-variant pl-4 py-3 w-full hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md uppercase">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- Textural Overlay -->
+<div class="absolute inset-0 pattern-overlay pointer-events-none opacity-40"></div>
+<div class="relative px-margin-page py-stack-lg max-w-container-max mx-auto">
+<!-- Top Bar / Greeting -->
+<header class="flex justify-between items-center mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Selamat Pagi, Chef</h2>
+
+</div>
+<div class="flex gap-gutter">
+
+
+</div>
+</header>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 gap-gutter mb-stack-lg md:grid-cols-2">
+<!-- Metric 1 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant/20 shadow-sm relative overflow-hidden group transition-all duration-300 h-full">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 80px;">restaurant_menu</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest mb-2">Total Menu Items</p>
+<p class="text-primary font-headline-lg text-display-lg">6</p>
+<div class="mt-4 flex items-center gap-1 text-green-600 font-label-md text-label-md">
+<span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+<span class="">+2 since last month</span>
+</div>
+</div>
+<!-- Metric 2 -->
+
+<!-- Metric 3 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant/20 shadow-sm relative overflow-hidden group border-l-4 border-l-primary transition-all duration-300 h-full">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 80px;">pending_actions</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest mb-2">Pending Reviews</p>
+<p class="text-primary font-headline-lg text-display-lg">5</p>
+<div class="mt-4 flex items-center gap-1 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined" style="font-size: 16px;">priority_high</span>
+<span class="">Require immediate approval</span>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section class="bg-white rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden mb-stack-lg transition-all duration-300">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Recipe Updates</h3>
+<p class="text-on-surface-variant font-body-md">Log of changes made by the culinary team</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">View All Log</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="px-8 py-4">Recipe Name</th>
+<th class="px-8 py-4">Modified By</th>
+<th class="px-8 py-4">Date</th>
+<th class="px-8 py-4">Status</th>
+
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0 shadow-sm">
+<img class="object-cover w-full h-full" data-alt="A macro overhead shot of a vibrant Rendang Daging dish, showing rich caramelized coconut curry textures and deep brown colors. The lighting is dramatic and focused on the center, emphasizing the authentic Indonesian culinary craftsmanship. Warm, sophisticated kitchen aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUOUKN-JmvPl5iZCJbSGjFxS3CtW_Hgacb_q_VN_4UP97zl9n54GZjfgSD1tCW4obH2_fWTyqDAEUyoIcgRpqnHcxQIUz6ye6nE5ooo5D7RNgW79eU8D3-1QNzDzi7NQlHvt-NSZEZhvOj58hwFKc-hGHj3byIx-JyIqmUQfUECm9fvkYZpaiGh5bHQY7P564VP1GJNViENzuPhBdhH4e-v2vPHS_iLY3gAgAfv_XIwOSHs5lDbtgUBvcjrOakDnGd3LOTOUhg_MQ">
+</div>
+<div>
+<p class="font-bold text-on-surface">Rendang Daging Padang</p>
+<p class="text-xs text-on-surface-variant">Minangkabau Heritage</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant">Chef Budi</td>
+<td class="px-8 py-5 text-on-surface-variant">Oct 23, 14:20</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-[10px] font-bold uppercase rounded tracking-wider">Published</span>
+</td>
+
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0 shadow-sm">
+<img class="object-cover w-full h-full" data-alt="A detailed close-up of Sate Lilit Ayam being prepared, showing the delicate spiced chicken paste wrapped around lemongrass sticks. The background is a clean professional workspace. Sophisticated Indonesian food photography with warm golden hour lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmSxglhPwDg1nDWP2U7Zy4A6-pB0mo-Z-JtKF2-WiN284XxMdGIJ8xFBtIBuBntEwLH251Bag87k60c6Nqojt_VbfU84GnHFeS9czpN7dvezD9pDyHejh22GZT065XZU4_lNdP3OZM2hWIOmoSIc_5oSJ1VQNwLIxoBpxniRzIuoYhaggLpbpJS7j1rGm5bDwE5uAB7pAO3W0wtBmEyxtb2GYUJ6mAkKFfEU-MWZlq8HX2cs1Sq7IY84Ih7zoeA_Bntpgu0qWYmS8">
+</div>
+<div>
+<p class="font-bold text-on-surface">Sate Lilit Ayam Bali</p>
+<p class="text-xs text-on-surface-variant">Balinese Traditional</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant">Sous Chef Ani</td>
+<td class="px-8 py-5 text-on-surface-variant">Oct 23, 09:15</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 bg-primary-fixed text-primary text-[10px] font-bold uppercase rounded tracking-wider">Pending</span>
+</td>
+
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+
+
+
+
+
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Secondary Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant mt-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-page py-stack-lg max-w-container-max mx-auto">
+<div>
+<h5 class="font-headline-md text-headline-md text-primary mb-4">Rasa Nusantara</h5>
+<p class="font-body-md text-on-surface-variant">Empowering the kitchen through digital heritage management. Sophisticated software for the elite Indonesian kitchen.</p>
+</div>
+<div class="flex flex-col gap-2">
+</div>
+<div class="flex flex-col gap-2">
+<p class="text-secondary-fixed-dim font-body-md mt-4">© 2026 Rasa Nusantara Restaurant. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.querySelector('.material-symbols-outlined[data-icon="edit"]').style.transform = 'scale(1.2)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.querySelector('.material-symbols-outlined[data-icon="edit"]').style.transform = 'scale(1)';
+            });
+        });
+
+        // Add small hover lift to cards
+        document.querySelectorAll('.bg-white').forEach(card => {
+            card.classList.add('transition-all', 'duration-300');
+            card.addEventListener('mouseenter', () => {
+                if(!card.closest('table')) {
+                    card.classList.add('-translate-y-1', 'shadow-md');
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if(!card.closest('table')) {
+                    card.classList.remove('-translate-y-1', 'shadow-md');
+                }
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+</body></html>

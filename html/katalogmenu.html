@@ -1,0 +1,377 @@
+<!DOCTYPE html><html class="light" lang="id" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Menu Catalog | Rasa Nusantara</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .mega-mendung-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q 25 25 50 50 T 100 50' fill='none' stroke='%23800000' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .menu-card:hover .dish-image {
+            transform: scale(1.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #800000;
+            border-radius: 10px;
+        }
+        .menu-item-hidden {
+            display: none !important;
+        }
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-item {
+            animation: fadeInZoom 0.4s ease-out forwards;
+        }
+    </style>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad4",
+                        "surface-bright": "#fbf9f4",
+                        "surface-dim": "#dbdad5",
+                        "on-surface": "#1b1c19",
+                        "on-tertiary-container": "#99a9ba",
+                        "tertiary-container": "#2f3e4c",
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "on-error": "#ffffff",
+                        "outline": "#8e706c",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#ff8371",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "primary-container": "#800000",
+                        "background": "#fbf9f4",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed-variant": "#8f0f07",
+                        "surface-container-high": "#eae8e3",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-surface-variant": "#5a413d",
+                        "surface-tint": "#b22b1d",
+                        "on-secondary-fixed-variant": "#474747",
+                        "secondary-fixed": "#e4e2e1",
+                        "on-background": "#1b1c19",
+                        "inverse-surface": "#30312e",
+                        "surface-container": "#f0eee9",
+                        "surface-container-low": "#f5f3ee",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb4a8",
+                        "primary": "#570000",
+                        "secondary-container": "#e4e2e1",
+                        "tertiary": "#192836",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#d4e4f6",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c6",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#656464",
+                        "surface-variant": "#e4e2dd",
+                        "surface": "#fbf9f4",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "outline-variant": "#e2bfb9",
+                        "on-primary-fixed": "#410000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "40px",
+                        "container-max": "1440px",
+                        "stack-md": "24px",
+                        "stack-xs": "4px",
+                        "stack-sm": "12px",
+                        "margin-page": "48px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "title-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "headline-md": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 z-50 w-full bg-surface shadow-sm transition-all duration-300" id="main-nav">
+<div class="flex justify-between items-center px-margin-page py-4 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-lg text-headline-lg font-bold text-primary" href="{{DATA:SCREEN:SCREEN_14}}">Rasa Nusantara</a>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-primary border-b-2 border-primary font-bold pb-1 transition-colors duration-200" href="#">Menu Catalog</a>
+
+
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary px-6 py-2 rounded-lg font-label-md hover:bg-primary active:scale-95 transition-all">
+                Staff Login
+            </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="pt-24 pb-stack-lg min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-page">
+<!-- Hero Section -->
+<header class="mb-8 relative overflow-hidden rounded-xl h-64 flex items-center px-12">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Indonesian restaurant interior" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmN2_v2xvMOYWVfIh_lLpDeIdUQhqEk7aBMLGI5mleWgmv_nfpvFOwlqQu-88yJsZVD0CGyzfyf21a8MT3eG9LnC6QOXhPWxNGUQzRUcQEJc4g9X_-vAB2XFQ202A_sAEYN2Omv-ygRvaIL82CNptsKYUV9rkUAr0vPRgCntvlJcnm2Fg8UYQdmJRcqa7qN676I8YOLNJvqR_cobSTQJuZXAZQ6sUbEmajYYE7FTnchrlZnL2fibSNzQKNt7l8ho_xtqtAHny35Zs')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+</div>
+<div class="relative z-10 text-on-primary">
+<h1 class="font-display-lg text-display-lg mb-2">Our Culinary Heritage</h1>
+<p class="font-body-lg text-body-lg max-w-md opacity-90">Experience the authentic taste of Indonesia through our curated selection of traditional recipes passed down through generations.</p>
+</div>
+</header>
+<!-- Filters -->
+<section class="mb-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex gap-4 overflow-x-auto pb-2 custom-scrollbar" id="filter-container">
+<button class="filter-btn whitespace-nowrap px-6 py-2 rounded-full border-2 font-label-md transition-all bg-primary text-on-primary border-primary" data-category="all">All Dishes</button>
+<button class="filter-btn whitespace-nowrap px-6 py-2 rounded-full border-2 font-label-md hover:border-primary hover:text-primary transition-all border-outline-variant text-on-surface-variant" data-category="Hidangan Pembuka">Hidangan Pembuka</button>
+<button class="filter-btn whitespace-nowrap px-6 py-2 rounded-full border-2 font-label-md hover:border-primary hover:text-primary transition-all border-outline-variant text-on-surface-variant" data-category="Hidangan Utama">Hidangan Utama</button>
+<button class="filter-btn whitespace-nowrap px-6 py-2 rounded-full border-2 font-label-md hover:border-primary hover:text-primary transition-all border-outline-variant text-on-surface-variant" data-category="Hidangan Penutup">Hidangan Penutup</button>
+<button class="filter-btn whitespace-nowrap px-6 py-2 rounded-full border-2 font-label-md hover:border-primary hover:text-primary transition-all border-outline-variant text-on-surface-variant" data-category="Minuman">Minuman</button>
+</div>
+</div>
+</section>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter" id="menu-grid">
+<!-- Card 1: Gado-Gado (Pembuka) -->
+<div class="menu-card group bg-white rounded-xl overflow-hidden border border-slate-200/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col animate-item" data-category="Hidangan Pembuka">
+<div class="h-56 overflow-hidden relative">
+<img alt="Gado-Gado" class="dish-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkq7w-aBZeBNJ3SJq-5CB7w6eOOggXl0BW1a5ONnsp3xETavI1_em_CgVaSlh57BnhpM2G-ixm_8O-CygdQJJM9iCdq_QCFmPn4w5rTsd_mtQ5TyIvTO_5F23z84t5MJACC4obSBHWhvw2NNapbSHHHYPses09M8UmxkdtqTFtfPbe7xPX--8dhxHWl8me6jS4a1mMLBdWyEsxU3PvCB1TTuw2sv_6IY50u9LbXDP6A2us0kWagovaQA_icnCixnJsxOqqznjALFE">
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Gado-Gado</h3>
+<span class="font-label-md text-[10px] uppercase tracking-wider bg-surface-container px-2 py-1 rounded border border-outline-variant">Pembuka</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4">Assorted blanched vegetables, tofu, tempeh, and boiled egg served with our signature peanut dressing.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-yellow-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md">4.8</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-bold hover:underline" href="{{DATA:SCREEN:SCREEN_15}}">Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Card 2: Soto Betawi (Utama) -->
+<div class="menu-card group bg-white rounded-xl overflow-hidden border border-slate-200/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col animate-item" data-category="Hidangan Utama">
+<div class="h-56 overflow-hidden relative">
+<img alt="Soto Betawi" class="dish-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKng-_xoOpYTjVvr9KXaVkoeVzJ_gF7D28tDVC6r7swnG31CgLmGbio2i4_iinjB-s9wc4bgh7JXUqSHq-mqQxLVTQnBFwSLSessZHg94sSG1WRM-vZl_SPdPKiToVncHmIA4xQUh3boKXGlIXO19uanX6GrzZpetsswDEBjJ5JKL_I_JoqdfTAl4ea2YerH38tAY92z4k06j2Pr7Z0cPYJntXVTEsNa03_2eflm7dxXwczo-eYXb_AW-7lBcdlNdcsc1OhZkDKX0">
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Soto Betawi</h3>
+<span class="font-label-md text-[10px] uppercase tracking-wider bg-surface-container px-2 py-1 rounded border border-outline-variant">Utama</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4">Jakarta's classic beef soup in a creamy coconut-milk broth with aromatic herbs and spices.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-yellow-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md">4.9</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-bold hover:underline" href="{{DATA:SCREEN:SCREEN_15}}">Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Card 3: Rendang Daging (Utama) -->
+<div class="menu-card group bg-white rounded-xl overflow-hidden border border-slate-200/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col animate-item" data-category="Hidangan Utama">
+<div class="h-56 overflow-hidden relative">
+<img alt="Rendang Daging" class="dish-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkK7dg6li72zV9EVFngXO0V3b4A6UVmErrMXT4QLeDUoKTMdB5WOKluFFsiQcyHxxMMNRLlfSM3Alvtz3hEu3_RxDh5n6NusgvXpLCsx0-0oh_4hEa6B5Sw-i5yagW6F7PhUEh7paZJH_2TLy1exQUK1jGp1FbumioWZG9INDpqqMTf68eX9L8oBS5b-VLYw8Rq8QYtiuTkWdivSgA2I4fFy3HBUCv30sLiCmOYw0XGi6SxamK147KgvfM2ISF1Cp2lo1pSefYS2Y">
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Rendang Daging</h3>
+<span class="font-label-md text-[10px] uppercase tracking-wider bg-surface-container px-2 py-1 rounded border border-outline-variant">Utama</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4">Sumatran slow-cooked beef in a complex spice blend and coconut milk until tender and dry.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-yellow-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md">5.0</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-bold hover:underline" href="{{DATA:SCREEN:SCREEN_15}}">Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Card 4: Sate Ayam Madura (Pembuka) -->
+<div class="menu-card group bg-white rounded-xl overflow-hidden border border-slate-200/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col animate-item" data-category="Hidangan Pembuka">
+<div class="h-56 overflow-hidden relative">
+<img class="dish-image w-full h-full object-cover transition-transform duration-500" data-alt="Sate Ayam Madura" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-kEu1qTvEB5RvE2A6xYVkVbScpLdkJUMHqBVWfHsUCaZlkJsdZzGnMJ2jqH54uFb_U02EIn1RJz3OyYqQC4mYrha7uXbFbE68TeWZUYu73zQ9C-vRdYDqfeCkEFjra6epi9_QciwDMtr1EWdD4oF0oMT7V65Q4oo9anKLVaqEkIyheFqhnWv3ZnAqdmAdAodz324H-mqJ9CoSwlKCB3VEgnHeX4i8X05JmPiu5qITDcQ4fQ2cKnUBo--xubEE_AUpHRYjOkaAZM5qj5c">
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Sate Ayam Madura</h3>
+<span class="font-label-md text-[10px] uppercase tracking-wider bg-surface-container px-2 py-1 rounded border border-outline-variant">Pembuka</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4">Grilled chicken skewers served with a rich peanut sauce, rice cakes, and shallots.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-yellow-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md">4.7</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-bold hover:underline" href="{{DATA:SCREEN:SCREEN_15}}">Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Card 5: Pisang Goreng (Penutup) -->
+<div class="menu-card group bg-white rounded-xl overflow-hidden border border-slate-200/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col animate-item" data-category="Hidangan Penutup">
+<div class="h-56 overflow-hidden relative">
+<img class="dish-image w-full h-full object-cover transition-transform duration-500" data-alt="Pisang Goreng" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk9voox6xKMf0pI0I19FHeOaK9CBH0z1gd9lJ0F0OGyH7ZGPpQQXH4KCGXiM9xefV681SDIo80tvuPmXlQNkdxfUXHZpmiE0K8z5WiCHuzc62Fp5AcWGw8UIpNwNU8U1763wVCZ6JdWqblxPtexLptVLH0Sb8Noj24cLp63AT0lhOL2N-pLhchj6rNscDlmgs_PnZGL4oCqzgrEMcN2v1gIdiNsE-byUr_1k_kJiSj5rfkiNLhPufKA8TPYWQutrJAJY_1Cnq4D9a3_dw">
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Pisang Goreng</h3>
+<span class="font-label-md text-[10px] uppercase tracking-wider bg-surface-container px-2 py-1 rounded border border-outline-variant">Penutup</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4">Golden fried bananas, crispy on the outside and soft inside, served with honey.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-yellow-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md">4.6</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-bold hover:underline" href="{{DATA:SCREEN:SCREEN_15}}">Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Card 6: Es Teler (Minuman) -->
+<div class="menu-card group bg-white rounded-xl overflow-hidden border border-slate-200/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col animate-item" data-category="Minuman">
+<div class="h-56 overflow-hidden relative">
+<img class="dish-image w-full h-full object-cover transition-transform duration-500" data-alt="Es Teler" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPjLqk0I0jToObr8IEOHp3ElTbsLsXD84ZpAGXB8my6Gtc2MJoPtVQxHsMdu_Hd-6Kg8OhNfQecQcpAanWHpD_LqgXOauPg1uH3l_UxeMz8ebkBuVte7DfHJ0ZJ6gxrQvO6BPeZE9Y8xKZzN6Zt1xJoruQoEVxakMFVWH-o69t6XkNRf8r2XHIcokcwRa2ZFZmKg1igj3DCLuQPYE_j09BRiZSlLnAl4htz4y88Vmdq8UEX_w2LHT7EtUrxjkbaWc1I7B22c5CoT_YCB4">
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Es Teler</h3>
+<span class="font-label-md text-[10px] uppercase tracking-wider bg-surface-container px-2 py-1 rounded border border-outline-variant">Minuman</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4">A refreshing ice cocktail of avocado, coconut meat, jackfruit, and sweetened condensed milk.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-yellow-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md">4.9</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-bold hover:underline" href="{{DATA:SCREEN:SCREEN_15}}">Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+
+                // Update Button Styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+                    b.classList.add('border-outline-variant', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+                btn.classList.remove('border-outline-variant', 'text-on-surface-variant');
+
+                // Filter Items with Animation
+                menuItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    
+                    if (category === 'all' || itemCategory === category) {
+                        item.classList.remove('menu-item-hidden');
+                        // Restart animation
+                        item.style.animation = 'none';
+                        item.offsetHeight; // trigger reflow
+                        item.style.animation = null;
+                    } else {
+                        item.classList.add('menu-item-hidden');
+                    }
+                });
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-2', 'shadow-md');
+                nav.classList.remove('py-4', 'shadow-sm');
+            } else {
+                nav.classList.add('py-4', 'shadow-sm');
+                nav.classList.remove('py-2', 'shadow-md');
+            }
+        });
+    });
+</script>
+<!-- Professional Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant mt-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-page py-stack-lg max-w-container-max mx-auto relative">
+<div class="mega-mendung-overlay absolute inset-0 opacity-[0.02] pointer-events-none"></div>
+<div class="space-y-4 relative z-10">
+<h3 class="font-headline-md text-headline-md text-primary">Rasa Nusantara</h3>
+<p class="text-on-surface-variant font-body-md max-w-xs">Preserving the culinary heritage of Indonesia through modern craftsmanship and authentic flavors.</p>
+<div class="flex gap-4 pt-2">
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">call</span></a>
+</div>
+</div>
+<div class="space-y-4 relative z-10">
+
+
+</div>
+<div class="relative z-10">
+<div class="bg-surface p-6 rounded-xl border border-outline-variant relative overflow-hidden shadow-sm">
+<div class="mega-mendung-overlay absolute inset-0 opacity-[0.05] pointer-events-none"></div>
+<h5 class="font-title-lg text-title-lg mb-2 text-primary">Visit Our Kitchen</h5>
+<p class="text-on-surface-variant text-sm font-bold mb-1">Open: 10:00 AM - 10:00 PM</p>
+<p class="text-on-surface-variant text-xs mb-4">Monday - Sunday</p>
+<button class="w-full bg-primary text-on-primary py-2 rounded font-label-md hover:bg-primary-container transition-colors">Book a Table</button>
+</div>
+</div>
+<div class="col-span-1 md:col-span-3 pt-stack-md border-t border-outline-variant/10 mt-8">
+<p class="text-secondary-fixed-dim font-body-md text-center">© 2026 Rasa Nusantara Restaurant. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+
+</body></html>

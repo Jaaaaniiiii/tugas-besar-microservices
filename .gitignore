@@ -1,0 +1,44 @@
+# Root Gitignore for Tugas Besar Microservices
+
+# Ignore vendor directories in Laravel services
+/gateway/vendor/
+/auth-service/vendor/
+/project-service/vendor/
+
+# Ignore node_modules
+/gateway/node_modules/
+/auth-service/node_modules/
+/project-service/node_modules/
+
+# Ignore environment configuration files
+/gateway/.env
+/gateway/.env.backup
+/gateway/.env.production
+/auth-service/.env
+/auth-service/.env.backup
+/auth-service/.env.production
+/project-service/.env
+/project-service/.env.backup
+/project-service/.env.production
+
+# Ignore IDE files and OS files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Ignore database files
+/gateway/database/*.sqlite
+/auth-service/database/*.sqlite
+/project-service/database/*.sqlite
+
+# Ignore PHPUnit / testing artifacts
+/gateway/.phpunit.result.cache
+/auth-service/.phpunit.result.cache
+/project-service/.phpunit.result.cache

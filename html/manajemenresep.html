@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en" style="width: 1280px; height: 1177px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Recipe Management | Rasa Nusantara</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .mega-mendung-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='60' viewBox='0 0 100 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 30 Q 25 10 40 30 T 70 30 T 100 30' fill='none' stroke='%23800000' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2bfb9; border-radius: 10px; }
+        .checked-item { text-decoration: line-through; opacity: 0.4; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad4",
+                        "surface-bright": "#fbf9f4",
+                        "surface-dim": "#dbdad5",
+                        "on-surface": "#1b1c19",
+                        "on-tertiary-container": "#99a9ba",
+                        "tertiary-container": "#2f3e4c",
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "on-error": "#ffffff",
+                        "outline": "#8e706c",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#ff8371",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "primary-container": "#800000",
+                        "background": "#fbf9f4",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed-variant": "#8f0f07",
+                        "surface-container-high": "#eae8e3",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-surface-variant": "#5a413d",
+                        "surface-tint": "#b22b1d",
+                        "on-secondary-fixed-variant": "#474747",
+                        "secondary-fixed": "#e4e2e1",
+                        "on-background": "#1b1c19",
+                        "inverse-surface": "#30312e",
+                        "surface-container": "#f0eee9",
+                        "surface-container-low": "#f5f3ee",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb4a8",
+                        "primary": "#570000",
+                        "secondary-container": "#e4e2e1",
+                        "tertiary": "#192836",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#d4e4f6",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c6",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#656464",
+                        "surface-variant": "#e4e2dd",
+                        "surface": "#fbf9f4",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "outline-variant": "#e2bfb9",
+                        "on-primary-fixed": "#410000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "40px",
+                        "container-max": "1440px",
+                        "stack-md": "24px",
+                        "stack-xs": "4px",
+                        "stack-sm": "12px",
+                        "margin-page": "48px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "title-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "headline-md": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container dark:bg-surface-container-high border-r border-outline-variant flex flex-col py-stack-md z-50">
+<div class="px-6 mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-primary">Staff Portal</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70 mt-1"><span style="letter-spacing: 0.6px;" class="">Kitchen Management</span></p>
+</div>
+<div class="flex-1 space-y-2">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant pl-4 hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- Recipe Management (ACTIVE) -->
+<a class="flex items-center gap-3 py-3 text-on-primary-fixed-variant font-bold border-l-4 border-primary pl-5 bg-surface-container-highest/50" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+<span class="font-body-md text-body-md">Recipe Management</span>
+</a>
+<!-- Ingredient List -->
+
+</div>
+<div class="mt-auto px-6 pt-stack-md border-t border-outline-variant/30">
+<div class="flex items-center gap-3 p-3 bg-surface rounded-xl shadow-sm border border-outline-variant/10 mb-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed"><img class="object-cover w-full h-full" data-alt="A professional headshot of a middle-aged Indonesian male head chef in a crisp white uniform, smiling warmly in a sophisticated, dimly lit kitchen environment. The lighting is soft and artistic, highlighting the textures of his chef whites and the professional background. High-fidelity photography style with deep shadows and warm tonal highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiesNUHwR3MzY6VTHj4QBDcLJREPu2bfHLF21-yHjDTrkl_fcNasucPWErbAQQgPHskPykYIRNxZ53QoQqRdnUUJO99LWXRR7XzpZHWI8meY7quCqItUlcajU5ekFcQU2dbhrCFUyJBZwGJYDJb25_sHDC9qKewo4MtZgubFOnIg9AXAfTWWklZQbAnMKUxn6bHITA4lq5NNW317x8sdrWYkZQ9KfZlUuB-YWNcJ0Xk2p8j26J2TF7OfHWKzvZLXziWXc4aUW5KQc"></div>
+<div><p class="font-title-lg text-body-md font-bold">Chef Budi</p><p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Executive Chef</p></div>
+</div>
+<a class="flex items-center gap-3 py-3 text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-margin-page max-w-container-max">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-stack-lg border-b border-outline-variant pb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Recipe Repository</h2>
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="">Archive</span>
+
+
+</nav>
+</div>
+<div class="flex gap-4">
+<div class="relative">
+
+
+</div>
+
+</div>
+</header>
+<!-- Two Column Layout: List & Details -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Recipe List (4 Cols) -->
+<section class="col-span-4 space-y-stack-sm h-[calc(100vh-280px)] overflow-y-auto pr-2 custom-scrollbar">
+<div class="group cursor-pointer p-4 transition-all hover:translate-x-1 bg-surface-container-lowest border border-outline-variant/30" onclick="const detailSection = document.querySelector('section.col-span-8'); if (detailSection) { detailSection.innerHTML = `&lt;!-- Detail Header Image Overlay --&gt; &lt;div class='h-64 relative'&gt; &lt;div class='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10'&gt;&lt;/div&gt; &lt;img class='w-full h-full object-cover' src='https://lh3.googleusercontent.com/aida-public/AB6AXuCXYeBPE39vai74dNGNGHF_NRDZ_GgCjcGXcxYRsf4Ylg_nbKyFJeU4oCF27mFxd9tELn8xglul0d2qsjI-0yVcuHekQK3N1i4YnpEwCbHc6f7K7be06knirYnRrg_Esfr4J3mJPvcauNJ7-R1PhOzO_jibciJ7xHtE0CguzvdYuQOmwG7psVnT42p9N8AKYj-LTaG9K5eRwu3D32gN4bcg2wCsiSJbKRHHZ6r0ewEmTtcRkCg0RJ1f-PtUJCG4JAcpkdA-bhda12I' alt='Rendang Daging Sapi'&gt; &lt;div class='absolute bottom-6 left-8 z-20'&gt; &lt;h2 class='font-display-lg text-display-lg text-white mb-2'&gt;Rendang Daging Sapi&lt;/h2&gt; &lt;div class='flex gap-6 text-white/90 font-label-md text-label-md uppercase tracking-widest'&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;timer&lt;/span&gt; 4.5 Hours Prep &amp; Cook&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;groups&lt;/span&gt; 8 Servings&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;local_fire_department&lt;/span&gt; High Intensity&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;button class='absolute top-6 right-6 z-20 bg-white/20 backdrop-blur-md hover:bg-white/40 p-2 text-white transition-all'&gt; &lt;span class='material-symbols-outlined'&gt;edit&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;div class='p-8 grid grid-cols-12 gap-8'&gt; &lt;div class='col-span-5 border-r border-outline-variant/30 pr-8'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;kitchen&lt;/span&gt; Ingredients &lt;/h4&gt; &lt;div class='space-y-4'&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary flex items-center justify-center'&gt;&lt;span class='material-symbols-outlined text-[12px] text-primary'&gt;done&lt;/span&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Beef Chuck (Daging Sapi)&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;1000g&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;`; }">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg">Rendang Daging Sapi</h3>
+<span class="font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5">West Sumatra</span>
+</div>
+<div class="flex gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 4h 30m</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">restaurant</span> 8 Portions</span>
+</div>
+</div>
+<div class="group cursor-pointer p-4 transition-all hover:bg-white hover:shadow-md border-l-4 border-primary bg-white shadow-sm" onclick="const detailSection = document.querySelector('section.col-span-8'); if (detailSection) { detailSection.innerHTML = `&lt;!-- Detail Header Image Overlay --&gt; &lt;div class='h-64 relative'&gt; &lt;div class='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10'&gt;&lt;/div&gt; &lt;img class='w-full h-full object-cover' src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80' alt='Sate Lilit Ikan'&gt; &lt;div class='absolute bottom-6 left-8 z-20'&gt; &lt;h2 class='font-display-lg text-display-lg text-white mb-2'&gt;Sate Lilit Ikan&lt;/h2&gt; &lt;div class='flex gap-6 text-white/90 font-label-md text-label-md uppercase tracking-widest'&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;timer&lt;/span&gt; 45 Minutes&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;groups&lt;/span&gt; 4 Servings&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;local_fire_department&lt;/span&gt; Medium Intensity&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;button class='absolute top-6 right-6 z-20 bg-white/20 backdrop-blur-md hover:bg-white/40 p-2 text-white transition-all'&gt; &lt;span class='material-symbols-outlined'&gt;edit&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;!-- Recipe Content --&gt; &lt;div class='p-8 grid grid-cols-12 gap-8'&gt; &lt;div class='col-span-5 border-r border-outline-variant/30 pr-8'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;kitchen&lt;/span&gt; Ingredients &lt;/h4&gt; &lt;div class='space-y-4'&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Minced Fish (Mackerel)&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;500g&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Grated Coconut&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;100g&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Lemongrass (Skewers)&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;12 stalks&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='col-span-7'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;restaurant_menu&lt;/span&gt; Preparation Steps &lt;/h4&gt; &lt;div class='space-y-8'&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;01&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Spice Paste&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Grind shallots, garlic, turmeric, and chili into a fine paste.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;02&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Mixing&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Combine minced fish, grated coconut, coconut milk, and the spice paste. Mix well.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;`; }">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors text-primary">Sate Lilit Ikan</h3>
+<span class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5">Bali</span>
+</div>
+<div class="flex gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 45m</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">restaurant</span> 4 Portions</span>
+</div>
+</div>
+<div class="group cursor-pointer p-4 transition-all hover:bg-white hover:shadow-md bg-surface-container-lowest border border-outline-variant/30" onclick="const detailSection = document.querySelector('section.col-span-8'); if (detailSection) { detailSection.innerHTML = `&lt;!-- Detail Header Image Overlay --&gt; &lt;div class='h-64 relative'&gt; &lt;div class='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10'&gt;&lt;/div&gt; &lt;img class='w-full h-full object-cover' src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80' alt='Nasi Liwet Solo'&gt; &lt;div class='absolute bottom-6 left-8 z-20'&gt; &lt;h2 class='font-display-lg text-display-lg text-white mb-2'&gt;Nasi Liwet Solo&lt;/h2&gt; &lt;div class='flex gap-6 text-white/90 font-label-md text-label-md uppercase tracking-widest'&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;timer&lt;/span&gt; 1h 15m&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;groups&lt;/span&gt; 6 Portions&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;local_fire_department&lt;/span&gt; Medium Intensity&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;button class='absolute top-6 right-6 z-20 bg-white/20 backdrop-blur-md hover:bg-white/40 p-2 text-white transition-all'&gt; &lt;span class='material-symbols-outlined'&gt;edit&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;!-- Recipe Content --&gt; &lt;div class='p-8 grid grid-cols-12 gap-8'&gt; &lt;div class='col-span-5 border-r border-outline-variant/30 pr-8'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;kitchen&lt;/span&gt; Ingredients &lt;/h4&gt; &lt;div class='space-y-4'&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Aromatic Rice&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;500g&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Coconut Milk&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;400ml&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Lemongrass &amp; Bay Leaves&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;2 pcs&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='col-span-7'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;restaurant_menu&lt;/span&gt; Preparation Steps &lt;/h4&gt; &lt;div class='space-y-8'&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;01&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Cook Aromatic Rice&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Cook rice with coconut milk, lemongrass, and bay leaves until fragrant.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;02&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Prepare Chicken Opor&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Slow cook chicken in a rich white coconut gravy.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;`; }">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors">Nasi Liwet Solo</h3>
+<span class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5">Central Java</span>
+</div>
+<div class="flex gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 1h 15m</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">restaurant</span> 6 Portions</span>
+</div>
+</div>
+<div class="group cursor-pointer p-4 transition-all hover:bg-white hover:shadow-md bg-surface-container-lowest border border-outline-variant/30" onclick="const detailSection = document.querySelector('section.col-span-8'); if (detailSection) { detailSection.innerHTML = `&lt;!-- Detail Header Image Overlay --&gt; &lt;div class='h-64 relative'&gt; &lt;div class='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10'&gt;&lt;/div&gt; &lt;img class='w-full h-full object-cover' src='https://images.unsplash.com/photo-1626700051175-6818013e184f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80' alt='Ayam Betutu'&gt; &lt;div class='absolute bottom-6 left-8 z-20'&gt; &lt;h2 class='font-display-lg text-display-lg text-white mb-2'&gt;Ayam Betutu&lt;/h2&gt; &lt;div class='flex gap-6 text-white/90 font-label-md text-label-md uppercase tracking-widest'&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;timer&lt;/span&gt; 3 Hours&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;groups&lt;/span&gt; 4 Servings&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;local_fire_department&lt;/span&gt; Medium Intensity&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;button class='absolute top-6 right-6 z-20 bg-white/20 backdrop-blur-md hover:bg-white/40 p-2 text-white transition-all'&gt; &lt;span class='material-symbols-outlined'&gt;edit&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;!-- Recipe Content --&gt; &lt;div class='p-8 grid grid-cols-12 gap-8'&gt; &lt;div class='col-span-5 border-r border-outline-variant/30 pr-8'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;kitchen&lt;/span&gt; Ingredients &lt;/h4&gt; &lt;div class='space-y-4'&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Whole Chicken&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;1.2kg&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Base Genep&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;100g&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Lemongrass&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;2 stalks&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Bay Leaves&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;4 pcs&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Banana Leaves&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;Wrapping&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='col-span-7'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;restaurant_menu&lt;/span&gt; Preparation Steps &lt;/h4&gt; &lt;div class='space-y-8'&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;01&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Marinating&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Rub the chicken thoroughly with base genep spice paste and salt.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;02&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Wrapping&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Wrap the seasoned chicken tightly in banana leaves and secure with skewers.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;03&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Slow Cooking&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Steam or slow-roast the chicken for 3 hours until the meat is tender and falling off the bone.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;`; }">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors">Ayam Betutu</h3>
+<span class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5">Bali</span>
+</div>
+<div class="flex gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 3h 00m</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">restaurant</span> 4 Portions</span>
+</div>
+</div>
+<div class="group cursor-pointer p-4 transition-all hover:bg-white hover:shadow-md bg-surface-container-lowest border border-outline-variant/30" onclick="const detailSection = document.querySelector('section.col-span-8'); if (detailSection) { detailSection.innerHTML = `&lt;!-- Detail Header Image Overlay --&gt; &lt;div class='h-64 relative'&gt; &lt;div class='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10'&gt;&lt;/div&gt; &lt;img class='w-full h-full object-cover' src='https://images.unsplash.com/photo-1625398407796-82650a8c135f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80' alt='Gudeg Jogja'&gt; &lt;div class='absolute bottom-6 left-8 z-20'&gt; &lt;h2 class='font-display-lg text-display-lg text-white mb-2'&gt;Gudeg Jogja&lt;/h2&gt; &lt;div class='flex gap-6 text-white/90 font-label-md text-label-md uppercase tracking-widest'&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;timer&lt;/span&gt; 6h 00m&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;groups&lt;/span&gt; 10 Portions&lt;/span&gt; &lt;span class='flex items-center gap-2'&gt;&lt;span class='material-symbols-outlined text-primary-fixed'&gt;local_fire_department&lt;/span&gt; Medium Intensity&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;button class='absolute top-6 right-6 z-20 bg-white/20 backdrop-blur-md hover:bg-white/40 p-2 text-white transition-all'&gt; &lt;span class='material-symbols-outlined'&gt;edit&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;!-- Recipe Content --&gt; &lt;div class='p-8 grid grid-cols-12 gap-8'&gt; &lt;div class='col-span-5 border-r border-outline-variant/30 pr-8'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;kitchen&lt;/span&gt; Ingredients &lt;/h4&gt; &lt;div class='space-y-4'&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Young Jackfruit&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;1kg&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Coconut Milk&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;1.5L&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Teak Leaves&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;5 pcs&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Palm Sugar&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;150g&lt;/span&gt; &lt;/div&gt; &lt;div class='flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer' onclick='this.classList.toggle(&quot;checked-item&quot;)'&gt; &lt;div class='flex items-center gap-3'&gt; &lt;div class='w-4 h-4 border border-primary'&gt;&lt;/div&gt; &lt;span class='font-body-md'&gt;Hard-boiled Eggs&lt;/span&gt; &lt;/div&gt; &lt;span class='font-label-md text-on-surface-variant'&gt;6 pcs&lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='col-span-7'&gt; &lt;h4 class='font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2'&gt; &lt;span class='material-symbols-outlined'&gt;restaurant_menu&lt;/span&gt; Preparation Steps &lt;/h4&gt; &lt;div class='space-y-8'&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;01&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Slow Cooking&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Slow cook jackfruit with teak leaves and coconut milk until tender.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;02&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Seasoning&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Add spices and palm sugar to the pot.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class='flex gap-4'&gt; &lt;span class='font-headline-md text-headline-md text-outline-variant/50'&gt;03&lt;/span&gt; &lt;div&gt; &lt;h5 class='font-title-lg text-title-lg text-on-surface mb-2'&gt;Simmering&lt;/h5&gt; &lt;p class='text-body-md text-on-surface-variant leading-relaxed'&gt;Simmer until the liquid is absorbed and the jackfruit turns dark brown.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;`; }">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors">Gudeg Jogja</h3>
+<span class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5">DI Yogyakarta</span>
+</div>
+<div class="flex gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 6h 00m</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">restaurant</span> 10 Portions</span>
+</div>
+</div>
+</section>
+<!-- Right Column: Detail View (8 Cols) -->
+<section class="col-span-8 bg-white shadow-sm border border-outline-variant/20 relative overflow-hidden mega-mendung-overlay"><!-- Detail Header Image Overlay --> <div class="h-64 relative"> <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div> <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Sate Lilit Ikan"> <div class="absolute bottom-6 left-8 z-20"> <h2 class="font-display-lg text-display-lg text-white mb-2">Sate Lilit Ikan</h2> <div class="flex gap-6 text-white/90 font-label-md text-label-md uppercase tracking-widest"> <span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-fixed">timer</span> 45 Minutes</span> <span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-fixed">groups</span> 4 Servings</span> <span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-fixed">local_fire_department</span> Medium Intensity</span> </div> </div> <button class="absolute top-6 right-6 z-20 bg-white/20 backdrop-blur-md hover:bg-white/40 p-2 text-white transition-all"> <span class="material-symbols-outlined">edit</span> </button> </div> <!-- Recipe Content --> <div class="p-8 grid grid-cols-12 gap-8"> <div class="col-span-5 border-r border-outline-variant/30 pr-8"> <h4 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2"> <span class="material-symbols-outlined">kitchen</span> Ingredients </h4> <div class="space-y-4"> <div class="flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer" onclick="this.classList.toggle(&quot;checked-item&quot;)"> <div class="flex items-center gap-3"> <div class="w-4 h-4 border border-primary"></div> <span class="font-body-md">Minced Fish (Mackerel)</span> </div> <span class="font-label-md text-on-surface-variant">500g</span> </div> <div class="flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer" onclick="this.classList.toggle(&quot;checked-item&quot;)"> <div class="flex items-center gap-3"> <div class="w-4 h-4 border border-primary"></div> <span class="font-body-md">Grated Coconut</span> </div> <span class="font-label-md text-on-surface-variant">100g</span> </div> <div class="flex items-center justify-between py-2 border-b border-outline-variant/10 group cursor-pointer" onclick="this.classList.toggle(&quot;checked-item&quot;)"> <div class="flex items-center gap-3"> <div class="w-4 h-4 border border-primary"></div> <span class="font-body-md">Lemongrass (Skewers)</span> </div> <span class="font-label-md text-on-surface-variant">12 stalks</span> </div> </div> </div> <div class="col-span-7"> <h4 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2"> <span class="material-symbols-outlined">restaurant_menu</span> Preparation Steps </h4> <div class="space-y-8"> <div class="flex gap-4"> <span class="font-headline-md text-headline-md text-outline-variant/50">01</span> <div> <h5 class="font-title-lg text-title-lg text-on-surface mb-2">Spice Paste</h5> <p class="text-body-md text-on-surface-variant leading-relaxed">Grind shallots, garlic, turmeric, and chili into a fine paste.</p> </div> </div> <div class="flex gap-4"> <span class="font-headline-md text-headline-md text-outline-variant/50">02</span> <div> <h5 class="font-title-lg text-title-lg text-on-surface mb-2">Mixing</h5> <p class="text-body-md text-on-surface-variant leading-relaxed">Combine minced fish, grated coconut, coconut milk, and the spice paste. Mix well.</p> </div> </div> </div> </div> </div></section>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="ml-64 border-t border-outline-variant bg-surface-container-lowest py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-page grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Rasa Nusantara</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Preserving the culinary heritage of the Indonesian archipelago through meticulous documentation and professional kitchen management.</p>
+</div>
+
+
+</div>
+</footer>
+<script>
+        // Micro-interaction for list items
+        document.querySelectorAll('section.col-span-4 > div').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active classes from all
+                document.querySelectorAll('section.col-span-4 > div').forEach(i => {
+                    i.classList.remove('border-l-4', 'border-primary', 'bg-white', 'shadow-sm');
+                    i.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant/30');
+                    i.querySelector('h3').classList.remove('text-primary');
+                });
+                // Add active classes to current
+                this.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant/30');
+                this.classList.add('border-l-4', 'border-primary', 'bg-white', 'shadow-sm');
+                this.querySelector('h3').classList.add('text-primary');
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
